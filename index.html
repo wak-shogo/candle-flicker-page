@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candle Flicker Page</title>
+  <meta
+    name="description"
+    content="ロウソクのように画面全体の明るさが揺らぐ、色変更対応のシンプルなフルスクリーンページ。"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+    <div class="glow-layer" id="glowLayer" aria-hidden="true"></div>
+    <div class="vignette-layer" aria-hidden="true"></div>
+
+    <button
+      id="menuToggle"
+      class="menu-toggle"
+      type="button"
+      aria-controls="controlPanel"
+      aria-expanded="true"
+      aria-label="メニューを開く"
+      hidden
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <section class="control-panel" id="controlPanel">
+      <div class="panel-top">
+        <div>
+          <p class="eyebrow">Fullscreen Candle</p>
+          <h1>Candle Flicker Page</h1>
+        </div>
+        <button id="minimizeButton" class="panel-icon-button" type="button" aria-label="メニューを最小化">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <p class="lead">
+        画面全体をロウソクの灯りのようにやわらかく揺らすページです。炎色と影色を変えながら、速度や揺らぎの強さも調整できます。
+      </p>
+
+      <div class="controls">
+        <label>
+          <span>Flame Color</span>
+          <input id="flameColor" type="color" value="#ffb347">
+        </label>
+        <label>
+          <span>Shadow Color</span>
+          <input id="shadowColor" type="color" value="#120c08">
+        </label>
+        <label>
+          <span>Flicker Speed: <output id="speedValue" for="speed">1.4</output>x</span>
+          <input id="speed" type="range" min="0.4" max="3" step="0.1" value="1.4">
+        </label>
+        <label>
+          <span>Intensity: <output id="intensityValue" for="intensity">0.65</output></span>
+          <input id="intensity" type="range" min="0.15" max="1" step="0.05" value="0.65">
+        </label>
+        <label>
+          <span>Glow Size: <output id="glowValue" for="glowSize">62</output>%</span>
+          <input id="glowSize" type="range" min="30" max="95" step="1" value="62">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="toggleButton" type="button">Start</button>
+        <button id="fullscreenButton" type="button">Fullscreen</button>
+      </div>
+
+      <p class="note">
+        点滅ではなく、ゆっくりした明るさの揺らぎです。開始後はパネルを自動でたたみ、左上のボタンから再表示できます。
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
